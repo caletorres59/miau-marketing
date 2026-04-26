@@ -1,0 +1,53 @@
+@use '../base/variables' as *;
+
+.cta-banner {
+    background-color: $color-accent;
+    text-align: center;
+
+    &__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-lg;
+    }
+
+    &__title {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0;
+
+        @media (min-width: $bp-md) {
+            font-size: 2.5rem;
+        }
+    }
+
+    &__subtitle {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: $spacing-sm;
+        background-color: #25d366;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1rem;
+        padding: 0.875rem 2rem;
+        border-radius: $radius-full;
+        transition: transform $transition-base, box-shadow $transition-base;
+        text-decoration: none;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+}

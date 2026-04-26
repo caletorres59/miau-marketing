@@ -1,0 +1,155 @@
+@use '../base/variables' as *;
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+
+    label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $color-text;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="search"],
+    input[type="number"],
+    textarea,
+    select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 0.9375rem;
+        color: $color-text;
+        background-color: $color-bg;
+        border: 1px solid $color-border;
+        border-radius: $radius-md;
+        transition: border-color $transition-base, box-shadow $transition-base;
+        appearance: none;
+
+        &:focus {
+            outline: none;
+            border-color: $color-accent;
+            box-shadow: 0 0 0 3px rgba($color-accent, 0.12);
+        }
+
+        &::placeholder {
+            color: $color-muted;
+        }
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+}
+
+// ── Página de contenido ──────────────────────────────
+.page-content {
+    &__title {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: $spacing-2xl;
+
+        @media (min-width: $bp-md) {
+            font-size: 2.5rem;
+        }
+    }
+
+    &__body {
+        max-width: 720px;
+    }
+}
+
+// ── Contact Form 7 ───────────────────────────────────
+.wpcf7 {
+
+    .cf7-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+
+        @media (min-width: $bp-md) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 0.9375rem;
+        color: $color-text;
+        background-color: $color-bg;
+        border: 1px solid $color-border;
+        border-radius: $radius-md;
+        transition: border-color $transition-base, box-shadow $transition-base;
+
+        &:focus {
+            outline: none;
+            border-color: $color-accent;
+            box-shadow: 0 0 0 3px rgba($color-accent, 0.12);
+        }
+
+        &::placeholder {
+            color: $color-muted;
+        }
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 140px;
+        margin-bottom: $spacing-md;
+    }
+
+    input[type="submit"] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.875rem 2.5rem;
+        background-color: $color-accent;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        border-radius: $radius-md;
+        cursor: pointer;
+        transition: background-color $transition-base, transform $transition-base;
+
+        &:hover {
+            background-color: #c62d39;
+            transform: translateY(-1px);
+        }
+    }
+
+    .wpcf7-not-valid-tip {
+        font-size: 0.8rem;
+        color: $color-accent;
+        margin-top: $spacing-xs;
+        display: block;
+    }
+
+    .wpcf7-response-output {
+        margin-top: $spacing-lg;
+        padding: $spacing-md;
+        border-radius: $radius-md;
+        font-size: 0.9rem;
+        border: none !important;
+
+        &.wpcf7-mail-sent-ok {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        &.wpcf7-mail-sent-ng,
+        &.wpcf7-validation-errors {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    }
+}

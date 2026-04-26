@@ -1,0 +1,41 @@
+@use '../base/variables' as *;
+
+.container {
+    max-width: $container-max;
+    margin: 0 auto;
+    padding: 0 $container-px;
+}
+
+.section {
+    padding: $spacing-5xl 0;
+
+    @media (max-width: #{$bp-md}) {
+        padding: $spacing-3xl 0;
+    }
+}
+
+.section-sm {
+    padding: $spacing-2xl 0;
+}
+
+.section-header {
+    max-width: 640px;
+    margin-bottom: 3rem;
+
+    .label { margin-bottom: 0.75rem; display: block; }
+
+    .section-title { margin-top: 0.5rem; }
+
+    &--row {
+        max-width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+
+        @media (max-width: #{$bp-md}) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+}

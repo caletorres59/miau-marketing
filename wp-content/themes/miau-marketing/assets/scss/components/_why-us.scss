@@ -1,0 +1,55 @@
+@use '../base/variables' as *;
+
+.why-us {
+    background-color: $color-bg;
+    color: $color-text;
+
+    &__title {
+        text-align: center;
+        margin-bottom: $spacing-2xl;
+        color: $color-text;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-xl;
+
+        @media (min-width: $bp-lg) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: $spacing-md;
+    }
+
+    &__icon {
+        width: 64px;
+        height: 64px;
+        border-radius: $radius-full;
+        border: 2px solid $color-accent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        flex-shrink: 0;
+    }
+
+    &__heading {
+        font-size: 1rem;
+        font-weight: 700;
+        color: $color-text;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__text {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.6;
+    }
+}

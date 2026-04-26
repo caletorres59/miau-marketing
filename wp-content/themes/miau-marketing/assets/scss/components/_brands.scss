@@ -1,0 +1,51 @@
+@use '../base/variables' as *;
+
+.brands {
+    background-color: $color-surface;
+
+    &__title {
+        text-align: center;
+        margin-bottom: $spacing-2xl;
+    }
+
+    &__grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: $spacing-xl $spacing-2xl;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.6;
+        transition: opacity $transition-base;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    &__logo {
+        max-height: 48px;
+        width: auto;
+        max-width: 120px;
+        object-fit: contain;
+        filter: grayscale(100%);
+        transition: filter $transition-base;
+
+        &:hover {
+            filter: grayscale(0%);
+        }
+    }
+
+    &__name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $color-muted;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+}

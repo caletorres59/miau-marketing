@@ -1,0 +1,103 @@
+// ============================================
+// PRICING — tabla de planes
+// ============================================
+
+.pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+
+    @media (min-width: 1024px) {
+        align-items: start;
+    }
+
+    &__card {
+        background: #111111;
+        border: 1px solid #1e1e1e;
+        border-radius: 24px;
+        padding: 2.5rem 2rem;
+        position: relative;
+        transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &:hover {
+            transform: translateY(-4px);
+        }
+
+        &--featured {
+            border-color: #C8FF00;
+            background: #0f1a00;
+
+            &::before {
+                content: 'Más popular';
+                position: absolute;
+                top: -1px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #C8FF00;
+                color: #080808;
+                font-size: 0.75rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                padding: 0.3rem 1rem;
+                border-radius: 0 0 8px 8px;
+            }
+        }
+    }
+
+    &__name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #888;
+        margin-bottom: 1rem;
+    }
+
+    &__price {
+        font-family: 'Syne', sans-serif;
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 700;
+        color: #F5F5F5;
+        line-height: 1;
+        letter-spacing: -0.03em;
+
+        span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #888;
+        }
+    }
+
+    &__desc {
+        font-size: 0.9rem;
+        color: #888;
+        margin: 1rem 0 1.5rem;
+        line-height: 1.5;
+    }
+
+    &__features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 2rem;
+        border-top: 1px solid #1e1e1e;
+        padding-top: 1.5rem;
+
+        li {
+            font-size: 0.9rem;
+            color: #F5F5F5;
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+            border-bottom: 1px solid #1e1e1e;
+
+            &::before {
+                content: '→';
+                color: #C8FF00;
+                flex-shrink: 0;
+                margin-top: 1px;
+            }
+        }
+    }
+}

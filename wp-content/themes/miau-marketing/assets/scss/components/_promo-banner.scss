@@ -1,0 +1,17 @@
+@use '../base/variables' as *;
+
+.promo-banner {
+    text-align: center;
+    padding: $spacing-sm $container-px;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    a {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+            opacity: 0.85;
+        }
+    }
+}

@@ -1,0 +1,77 @@
+@use 'sass:color';
+@use '../base/variables' as *;
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: $radius-md;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color $transition-base, color $transition-base, border-color $transition-base;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &--primary {
+        background-color: $color-accent;
+        color: #fff;
+        border-color: $color-accent;
+
+        &:hover {
+            background-color: color.adjust($color-accent, $lightness: -8%);
+            border-color: color.adjust($color-accent, $lightness: -8%);
+        }
+    }
+
+    &--secondary {
+        background-color: transparent;
+        color: $color-text;
+        border-color: $color-text;
+
+        &:hover {
+            background-color: $color-text;
+            color: #fff;
+        }
+    }
+
+    &--secondary-light {
+        background-color: transparent;
+        color: #fff;
+        border-color: #fff;
+
+        &:hover {
+            background-color: #fff;
+            color: $color-text;
+        }
+    }
+
+    &--dark {
+        background-color: $color-bg;
+        color: #fff;
+        border-color: $color-bg;
+
+        &:hover {
+            background-color: color.adjust($color-bg, $lightness: 15%);
+            border-color: color.adjust($color-bg, $lightness: 15%);
+        }
+    }
+
+    &--lg {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    &--sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    &--full {
+        width: 100%;
+    }
+}

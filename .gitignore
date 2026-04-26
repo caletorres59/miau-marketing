@@ -1,0 +1,47 @@
+# WordPress core (no versionar, se instala aparte)
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+/local-xdebuginfo.php
+
+# Configuración con credenciales
+wp-config.php
+
+# Uploads (archivos de medios)
+wp-content/uploads/
+
+# Plugins de terceros (se instalan con composer o manualmente)
+# Comenta estas líneas si quieres versionar plugins
+wp-content/plugins/advanced-custom-fields/
+wp-content/plugins/contact-form-7/
+wp-content/plugins/polylang/
+wp-content/plugins/wordpress-seo/
+wp-content/plugins/wp-mail-smtp/
+
+# Temas por defecto de WordPress
+wp-content/themes/twentytwentythree/
+wp-content/themes/twentytwentyfour/
+wp-content/themes/twentytwentyfive/
+
+# Cache y archivos generados
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log

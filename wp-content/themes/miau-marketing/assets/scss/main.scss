@@ -1,0 +1,26 @@
+// ============================================
+// MAIN — punto de entrada SCSS — MiauMarketing
+// ============================================
+
+// Base
+@use 'base/variables' as *;
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/animations';
+
+// Layout (header ya incluye .btn)
+@use 'layout/grid';
+@use 'layout/header';
+@use 'layout/footer';
+
+// Components
+@use 'components/cursor';
+@use 'components/forms';
+@use 'components/hero';
+@use 'components/marquee';
+@use 'components/cards';
+@use 'components/pricing';
+@use 'components/portfolio';
+@use 'components/stats';
+@use 'components/service-page';
+@use 'components/pages';
