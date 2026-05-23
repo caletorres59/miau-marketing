@@ -14,7 +14,6 @@
 @use 'layout/footer';
 
 // Components
-@use 'components/cursor';
 @use 'components/forms';
 @use 'components/hero';
 @use 'components/marquee';
@@ -24,3 +23,9 @@
 @use 'components/stats';
 @use 'components/service-page';
 @use 'components/pages';
+@use 'components/buttons';
+@use 'components/testimonials';
+@use 'components/why-us';
+@use 'components/cta-banner';
+@use 'components/brands';
+@use 'components/mobile';

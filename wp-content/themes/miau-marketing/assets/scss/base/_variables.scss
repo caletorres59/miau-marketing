@@ -1,22 +1,33 @@
 // ============================================
-// VARIABLES — MiauMarketing
+// VARIABLES — MiauMarketing (paleta editorial cálida)
 // ============================================
 
-// Colores
-$color-bg:        #080808;
-$color-surface:   #111111;
-$color-border:    #1e1e1e;
-$color-accent:    #C8FF00;
-$color-accent-2:  #7B2FFF;
-$color-text:      #F5F5F5;
-$color-muted:     #888888;
+// Colores — fondos
+$color-bg:        #FBF7F0;
+$color-surface:   #FEFCF8;
+$color-bg-alt:    #E8D9C4;
+$color-bg-dark:   #1C1510;
+
+// Colores — bordes
+$color-border:    #E2D3BC;
+$color-border-dark: rgba(28, 21, 16, 0.12);
+
+// Colores — texto
+$color-text:      #1C1510;
+$color-muted:     #5C4F42;
+$color-text-light:#FEFCF8;
+
+// Colores — acentos
+$color-accent:    #B8603D;
+$color-accent-2:  #C4B5D4;
+$color-wine:      #5C2433;
+$color-olive:     #6B7C4F;
 
 // Tipografía
-$font-display:    'Syne', sans-serif;
-$font-primary:    'Inter', sans-serif;
-$font-mono:       'JetBrains Mono', monospace;
+$font-display:    'Cormorant Garamond', Georgia, serif;
+$font-primary:    'DM Sans', system-ui, sans-serif;
 $font-size-base:  16px;
-$line-height-base: 1.6;
+$line-height-base: 1.7;
 
 // Espaciado
 $spacing-xs:   0.25rem;
@@ -41,9 +52,9 @@ $radius-xl:   24px;
 $radius-full: 9999px;
 
 // Transiciones
-$transition-base:  0.3s cubic-bezier(0.16, 1, 0.3, 1);
-$transition-fast:  0.15s cubic-bezier(0.16, 1, 0.3, 1);
-$transition-slow:  0.6s cubic-bezier(0.16, 1, 0.3, 1);
+$transition-base:  0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+$transition-fast:  0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+$transition-slow:  0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
 // Breakpoints
 $bp-sm:  640px;

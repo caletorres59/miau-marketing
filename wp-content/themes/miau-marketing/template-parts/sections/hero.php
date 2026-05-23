@@ -1,31 +1,27 @@
 <?php
 $tagline    = get_field( 'hero_tagline' )      ?: __( 'Agencia de marketing digital', 'miau-marketing' );
-$headline   = get_field( 'hero_headline' )     ?: __( 'Hacemos crecer tu negocio. En serio.', 'miau-marketing' );
+$headline   = get_field( 'hero_headline' )     ?: __( 'Hacemos crecer tu negocio, en serio.', 'miau-marketing' );
 $subtext    = get_field( 'hero_subtext' )      ?: __( 'Planes mensuales de marketing y desarrollo web para empresas que quieren resultados reales, no promesas vacías.', 'miau-marketing' );
 $cta_text   = get_field( 'hero_cta_primary' )  ?: __( 'Conoce nuestros planes', 'miau-marketing' );
 $cta_url    = get_field( 'hero_cta_url' )      ?: '#servicios';
 $cta2_text  = get_field( 'hero_cta_secondary' ) ?: __( 'Ver portafolio', 'miau-marketing' );
 $cta2_url   = get_field( 'hero_cta_url_2' )   ?: get_post_type_archive_link( 'portfolio' );
 $hero_image = get_field( 'hero_image' );
+
+$bg_url = $hero_image
+    ? esc_url( $hero_image['url'] )
+    : 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&auto=format&fit=crop&q=80';
 ?>
 
 <section class="hero" aria-labelledby="hero-title">
 
-    <?php if ( $hero_image ) : ?>
-        <div class="hero__bg-image" aria-hidden="true">
-            <img src="<?php echo esc_url( $hero_image['url'] ); ?>"
-                 alt=""
-                 loading="eager"
-                 fetchpriority="high">
-            <div class="hero__bg-overlay"></div>
-        </div>
-    <?php else : ?>
-        <div class="hero__bg-mesh" aria-hidden="true">
-            <div class="hero__orb hero__orb--1"></div>
-            <div class="hero__orb hero__orb--2"></div>
-            <div class="hero__grid-lines"></div>
-        </div>
-    <?php endif; ?>
+    <div class="hero__bg-image" aria-hidden="true">
+        <img src="<?php echo $bg_url; ?>"
+             alt=""
+             loading="eager"
+             fetchpriority="high">
+        <div class="hero__bg-overlay"></div>
+    </div>
 
     <div class="hero__container">
         <div class="hero__content">
@@ -54,10 +50,6 @@ $hero_image = get_field( 'hero_image' );
 
         </div>
 
-        <div class="hero__scroll" aria-hidden="true">
-            <span><?php esc_html_e( 'Scroll', 'miau-marketing' ); ?></span>
-            <div class="hero__scroll-line"></div>
-        </div>
     </div>
 
 </section>

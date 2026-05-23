@@ -1,0 +1,162 @@
+@use '../base/variables' as *;
+
+// ============================================
+// MOBILE — ajustes específicos para < 768px
+// ============================================
+
+@media (max-width: #{$bp-md}) {
+
+    // ── Tipografía ────────────────────────────────
+    h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); letter-spacing: -0.025em; }
+    h2 { font-size: clamp(2rem, 9vw, 2.75rem); }
+    h3 { font-size: clamp(1.375rem, 6vw, 1.75rem); }
+
+    .section-title {
+        font-size: clamp(2rem, 9vw, 2.75rem);
+    }
+
+    .lead {
+        font-size: 1rem;
+    }
+
+    // ── Nav mobile ────────────────────────────────
+    .site-nav__container {
+        height: 64px;
+    }
+
+    body {
+        padding-top: 64px;
+    }
+
+    // ── Hero ──────────────────────────────────────
+    .hero {
+        min-height: 100svh;
+        align-items: flex-start;
+
+        &__container {
+            padding-top: 5rem;
+            padding-bottom: 4rem;
+        }
+
+        &__label {
+            margin-bottom: 1.5rem;
+        }
+
+        &__headline {
+            margin-bottom: 1.5rem;
+        }
+
+        &__subtext {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        &__actions {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.875rem;
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    }
+
+    // ── Secciones ─────────────────────────────────
+    .section { padding: 4rem 0; }
+    .section--xl { padding: 5rem 0; }
+
+    .section-header {
+        margin-bottom: 2.5rem;
+
+        p { font-size: 1rem; }
+    }
+
+    // ── Stats ─────────────────────────────────────
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+
+        &__item { padding: 2.5rem 1.5rem; }
+
+        &__number { font-size: clamp(2.75rem, 10vw, 4rem); }
+    }
+
+    // ── Service cards ─────────────────────────────
+    .service-card {
+        padding: 2rem 1.75rem;
+    }
+
+    .services-preview__grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    // ── Portfolio grid ────────────────────────────
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    // ── Testimonials ──────────────────────────────
+    .testimonial-card {
+        padding: 1.75rem 1.5rem;
+    }
+
+    // ── CTA Final ─────────────────────────────────
+    .cta-final {
+        padding: 4.5rem 0;
+
+        &__headline {
+            font-size: clamp(2.25rem, 9vw, 3rem);
+        }
+
+        &__actions {
+            flex-direction: column;
+            width: 100%;
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    }
+
+    // ── Footer ────────────────────────────────────
+    .site-footer {
+        &__top {
+            padding: 3rem 0 2rem;
+        }
+    }
+
+    // ── Pricing ───────────────────────────────────
+    .pricing {
+        grid-template-columns: 1fr;
+    }
+
+    // ── Commitment grid ───────────────────────────
+    .commitments-grid {
+        border-radius: $radius-lg;
+    }
+
+    // ── Contact grid ──────────────────────────────
+    .contact-grid {
+        gap: 2rem;
+    }
+}
+
+// ── Pantallas muy pequeñas (< 380px) ─────────────
+@media (max-width: 380px) {
+    .hero__headline {
+        font-size: 2.5rem;
+    }
+
+    .stats__number {
+        font-size: 2.75rem;
+    }
+
+    .btn--lg {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}

@@ -1,57 +1,29 @@
 @use 'sass:color';
 @use '../base/variables' as *;
 
+// ─── Hero principal ───────────────────────────────────────────────────────────
 .hero {
     position: relative;
-    min-height: calc(100vh - 72px);
+    min-height: 100svh;
     display: flex;
     align-items: center;
     overflow: hidden;
     background: $color-bg;
+    padding-top: 0;
 
-    // Background mesh / orbs
-    &__bg-mesh {
+    // Mancha cálida esquina derecha — sutil
+    &::after {
+        content: '';
         position: absolute;
-        inset: 0;
-        overflow: hidden;
-    }
-
-    &__orb {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(80px);
-        opacity: 0.15;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        background: radial-gradient(ellipse at 70% 30%, rgba(232, 217, 196, 0.55) 0%, transparent 65%);
         pointer-events: none;
-
-        &--1 {
-            width: 600px;
-            height: 600px;
-            background: $color-accent;
-            top: -200px;
-            right: -100px;
-            animation: gradientShift 12s ease infinite alternate;
-        }
-
-        &--2 {
-            width: 400px;
-            height: 400px;
-            background: $color-accent-2;
-            bottom: -100px;
-            left: -100px;
-            animation: gradientShift 16s ease infinite alternate-reverse;
-        }
     }
 
-    &__grid-lines {
-        position: absolute;
-        inset: 0;
-        background-image:
-            linear-gradient(rgba(245, 245, 245, 0.025) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(245, 245, 245, 0.025) 1px, transparent 1px);
-        background-size: 60px 60px;
-    }
-
-    // Background image variant
+    // Imagen de fondo opcional (ACF)
     &__bg-image {
         position: absolute;
         inset: 0;
@@ -60,106 +32,138 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center top;
         }
     }
 
     &__bg-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, rgba(8,8,8,0.9) 0%, rgba(8,8,8,0.6) 100%);
+        background: linear-gradient(
+            110deg,
+            rgba(251, 247, 240, 0.97) 0%,
+            rgba(251, 247, 240, 0.90) 45%,
+            rgba(251, 247, 240, 0.18) 100%
+        );
     }
 
-    // Content
+    // Mesh fallback — solo si no hay imagen
+    &__bg-mesh {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    // Contenido
     &__container {
         position: relative;
         z-index: 1;
         max-width: $container-max;
         margin: 0 auto;
-        padding: $spacing-5xl $container-px $spacing-4xl;
+        padding: 7rem $container-px 5rem;
         width: 100%;
+
+        @media (max-width: #{$bp-md}) {
+            padding: 5.5rem $container-px 4rem;
+        }
     }
 
     &__content {
-        max-width: 820px;
+        max-width: 780px;
     }
 
+    // Label — sin color acento, con guión decorativo
     &__label {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        margin-bottom: $spacing-lg;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
         opacity: 0;
+        font-family: $font-primary;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: $color-muted;
 
         &::before {
             content: '';
             display: block;
-            width: 24px;
+            width: 28px;
             height: 1px;
             background: $color-accent;
+            flex-shrink: 0;
         }
     }
 
+    // Headline — máximo drama editorial
     &__headline {
-        font-size: clamp(3rem, 7vw, 6.5rem);
-        font-weight: 800;
-        line-height: 1.02;
-        letter-spacing: -0.04em;
+        font-family: $font-display;
+        font-size: clamp(3.25rem, 7.5vw, 7rem);
+        font-weight: 700;
+        line-height: 1.03;
+        letter-spacing: -0.03em;
         color: $color-text;
-        margin-bottom: $spacing-xl;
-        overflow: hidden;
+        margin-bottom: 2rem;
 
-        span {
-            display: block;
+        @media (max-width: #{$bp-md}) {
+            font-size: clamp(2.75rem, 10vw, 4rem);
+            letter-spacing: -0.025em;
         }
 
-        // Palabra con highlight de acento (última palabra o la marcada)
+        span { display: block; }
+
+        // Palabra en itálica — voz editorial
         em {
-            color: $color-accent;
-            font-style: normal;
+            font-style: italic;
+            font-weight: 400;
+            color: $color-text;
         }
 
-        .word {
-            display: inline-block;
-        }
-        .char {
-            display: inline-block;
-        }
-        .word-space {
-            display: inline-block;
-            width: 0.3em;
-        }
+        .word       { display: inline-block; }
+        .char       { display: inline-block; }
+        .word-space { display: inline-block; width: 0.28em; }
     }
 
+    // Subtexto — ligero y espacioso
     &__subtext {
-        font-size: 1.125rem;
+        font-family: $font-primary;
+        font-size: clamp(1.0625rem, 2vw, 1.25rem);
+        font-weight: 300;
         color: $color-muted;
-        line-height: 1.7;
-        max-width: 560px;
-        margin-bottom: $spacing-2xl;
+        line-height: 1.75;
+        max-width: 520px;
+        margin-bottom: 2.75rem;
         opacity: 0;
     }
 
+    // Acciones — solo un CTA primario fuerte
     &__actions {
         display: flex;
         align-items: center;
-        gap: $spacing-md;
+        gap: 1.25rem;
         flex-wrap: wrap;
         opacity: 0;
     }
 
-    // Scroll indicator
+    // Indicador de scroll — lateral
     &__scroll {
         position: absolute;
         bottom: 2.5rem;
         left: $container-px;
         display: flex;
         align-items: center;
-        gap: $spacing-md;
-        opacity: 0.4;
+        gap: 0.875rem;
+        opacity: 0.45;
+        z-index: 2;
+
+        @media (max-width: #{$bp-md}) {
+            display: none;
+        }
 
         span {
-            font-size: 0.7rem;
-            letter-spacing: 0.15em;
+            font-size: 0.625rem;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
             color: $color-muted;
             writing-mode: vertical-rl;
@@ -168,33 +172,38 @@
 
     &__scroll-line {
         width: 1px;
-        height: 60px;
+        height: 52px;
         background: linear-gradient($color-accent, transparent);
-        animation: fadeInUp 2s ease infinite;
+        animation: fadeInUp 2.5s ease infinite;
     }
+
 }
 
-// Clients section
+// ─── Clientes strip ───────────────────────────────────────────────────────────
 .clients-section {
     border-top: 1px solid $color-border;
     border-bottom: 1px solid $color-border;
     background: $color-surface;
     overflow: hidden;
-    padding: 1.5rem 0;
+    padding: 2rem 0;
 
     &__label {
         text-align: center;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.75rem;
     }
 }
 
-// Services preview
+// ─── Servicios preview ────────────────────────────────────────────────────────
 .services-preview {
     &__grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: 1fr;
         gap: 1.5rem;
-        margin-top: 3rem;
+        margin-top: 3.5rem;
+
+        @media (min-width: #{$bp-lg}) {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 }
 
@@ -202,66 +211,49 @@
     position: relative;
     background: $color-surface;
     border: 1px solid $color-border;
-    border-radius: $radius-xl;
-    padding: 2.5rem 2rem;
+    border-radius: $radius-lg;
+    padding: 2.75rem 2.5rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.125rem;
     text-decoration: none;
     overflow: hidden;
-    transition: border-color $transition-base, transform $transition-base;
-
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at top right, rgba(200, 255, 0, 0.04), transparent 60%);
-        opacity: 0;
-        transition: opacity $transition-base;
-    }
+    transition: border-color $transition-base, transform $transition-base, box-shadow $transition-base;
 
     &:hover {
-        border-color: rgba(200, 255, 0, 0.3);
-        transform: translateY(-4px);
-
-        &::before { opacity: 1; }
-    }
-
-    &--alt {
-        &::before {
-            background: radial-gradient(circle at top right, rgba(123, 47, 255, 0.06), transparent 60%);
-        }
-
-        &:hover {
-            border-color: rgba(123, 47, 255, 0.3);
-        }
-
-        .service-card__icon svg { stroke: $color-accent-2; }
+        border-color: rgba(184, 96, 61, 0.25);
+        transform: translateY(-5px);
+        box-shadow: 0 24px 56px rgba(28, 21, 16, 0.07);
     }
 
     &__icon {
-        width: 56px;
-        height: 56px;
+        width: 48px;
+        height: 48px;
         border-radius: $radius-md;
-        background: rgba(200, 255, 0, 0.08);
+        background: rgba(184, 96, 61, 0.07);
         display: flex;
         align-items: center;
         justify-content: center;
+        margin-bottom: 0.25rem;
 
         svg { stroke: $color-accent; }
     }
 
     &__title {
-        font-size: 1.5rem;
+        font-family: $font-display;
+        font-size: clamp(1.375rem, 2.5vw, 1.75rem);
         font-weight: 700;
         color: $color-text;
         margin: 0;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
     }
 
     &__desc {
-        font-size: 0.9375rem;
+        font-size: 1rem;
+        font-weight: 300;
         color: $color-muted;
-        line-height: 1.6;
+        line-height: 1.75;
         margin: 0;
     }
 
@@ -270,21 +262,25 @@
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
-        margin: 0;
-        padding: 0;
+        margin: 0.5rem 0 0;
+        padding: 1.25rem 0 0;
+        border-top: 1px solid $color-border;
         flex: 1;
 
         li {
-            font-size: 0.875rem;
-            color: rgba(245, 245, 245, 0.7);
+            font-size: 0.9rem;
+            color: $color-muted;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.625rem;
 
             &::before {
-                content: '→';
-                color: $color-accent;
-                font-size: 0.75rem;
+                content: '';
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background: $color-accent;
+                flex-shrink: 0;
             }
         }
     }
@@ -292,65 +288,70 @@
     &__cta {
         display: flex;
         align-items: center;
-        gap: 0.375rem;
+        gap: 0.5rem;
         font-size: 0.875rem;
-        font-weight: 600;
-        color: $color-accent;
-        margin-top: 0.5rem;
-        transition: gap $transition-base;
+        font-weight: 500;
+        color: $color-text;
+        margin-top: 1rem;
+        transition: gap $transition-base, color $transition-fast;
 
-        svg { transition: transform $transition-base; }
-    }
+        svg { transition: transform $transition-base; stroke: $color-accent; }
 
-    &:hover &__cta {
-        gap: 0.625rem;
-
-        svg { transform: translateX(3px); }
+        &:hover, .service-card:hover & {
+            color: $color-accent;
+            gap: 0.75rem;
+            svg { transform: translateX(4px); }
+        }
     }
 }
 
-// Testimonials section
+// ─── Testimonios (home swiper) ────────────────────────────────────────────────
 .testimonials-section {
     .testimonials-grid {
-        margin-top: 3rem;
+        margin-top: 3.5rem;
         padding-bottom: 3rem;
     }
-
-    .swiper-slide {
-        height: auto;
-    }
+    .swiper-slide { height: auto; }
 }
 
 .testimonial-card {
     background: $color-surface;
     border: 1px solid $color-border;
-    border-radius: $radius-xl;
-    padding: 2rem;
+    border-radius: $radius-lg;
+    padding: 2.25rem 2rem;
     height: 100%;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+    transition: box-shadow $transition-base, transform $transition-base;
 
-    &__stars {
-        display: flex;
-        gap: 0.25rem;
+    &:hover {
+        box-shadow: 0 16px 40px rgba(28, 21, 16, 0.07);
+        transform: translateY(-4px);
     }
 
+    &__stars { display: flex; gap: 0.25rem; }
+
     &__quote {
-        font-size: 1rem;
+        font-family: $font-primary;
+        font-size: 0.9375rem;
+        font-weight: 300;
         color: $color-text;
-        line-height: 1.7;
+        line-height: 1.8;
         flex: 1;
-        font-style: normal;
+        position: relative;
+        padding-top: 2.5rem;
 
         &::before {
-            content: '"';
-            font-size: 3rem;
-            line-height: 0.5;
+            content: '\201C';
+            font-family: $font-display;
+            font-size: 5rem;
+            line-height: 1;
             color: $color-accent;
-            display: block;
-            margin-bottom: 0.75rem;
-            font-family: 'Syne', sans-serif;
+            position: absolute;
+            top: -1rem;
+            left: 0;
+            opacity: 0.4;
         }
     }
 
@@ -370,25 +371,16 @@
         flex-shrink: 0;
 
         &--initial {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(200, 255, 0, 0.1);
-            border: 1px solid rgba(200, 255, 0, 0.2);
+            @extend .testimonial-card__avatar;
+            background: rgba(184, 96, 61, 0.1);
+            border: 1px solid rgba(184, 96, 61, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
+            font-weight: 600;
             font-size: 1rem;
             color: $color-accent;
-            flex-shrink: 0;
         }
-    }
-
-    &__info {
-        display: flex;
-        flex-direction: column;
-        gap: 0.125rem;
     }
 
     &__name {
@@ -400,6 +392,7 @@
     &__role {
         font-size: 0.8125rem;
         color: $color-muted;
+        margin-top: 0.125rem;
     }
 }
 
@@ -410,50 +403,52 @@
     .swiper-pagination-bullet {
         background: $color-border;
         opacity: 1;
-        width: 8px;
-        height: 8px;
+        width: 6px;
+        height: 6px;
 
         &-active {
             background: $color-accent;
-            width: 24px;
-            border-radius: 4px;
+            width: 20px;
+            border-radius: 3px;
         }
     }
 }
 
-// Portfolio section
+// ─── Portfolio preview ────────────────────────────────────────────────────────
 .portfolio-section {
     .portfolio-card__client {
         font-size: 0.75rem;
-        color: $color-muted;
+        color: rgba(92, 79, 66, 0.6);
         margin-top: 0.25rem;
         display: block;
     }
 }
 
-// CTA Final
+// ─── CTA Final ────────────────────────────────────────────────────────────────
 .cta-final {
     position: relative;
-    padding: $spacing-5xl 0;
+    padding: 8rem 0;
     overflow: hidden;
-    background: $color-surface;
-    border-top: 1px solid $color-border;
+    background: $color-bg-dark;
+
+    @media (max-width: #{$bp-md}) {
+        padding: 5rem 0;
+    }
 
     &__bg {
         position: absolute;
         inset: 0;
-        overflow: hidden;
         pointer-events: none;
+        overflow: hidden;
     }
 
+    &__glow,
     &__orb {
         position: absolute;
-        width: 800px;
-        height: 800px;
+        width: 700px;
+        height: 700px;
         border-radius: 50%;
-        background: $color-accent;
-        filter: blur(150px);
-        opacity: 0.04;
+        background: radial-gradient(circle, rgba(184, 96, 61, 0.12) 0%, transparent 70%);
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
@@ -463,27 +458,35 @@
         position: relative;
         z-index: 1;
         text-align: center;
-        max-width: 640px;
+        max-width: 700px;
         margin: 0 auto;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1.25rem;
+        gap: 1.5rem;
     }
 
     &__headline {
-        font-size: clamp(2.5rem, 5vw, 4.5rem);
-        font-weight: 800;
-        letter-spacing: -0.04em;
-        color: $color-text;
-        line-height: 1.05;
+        font-family: $font-display;
+        font-size: clamp(2.75rem, 5.5vw, 5rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: $color-text-light;
+        line-height: 1.06;
+
+        em {
+            font-style: italic;
+            font-weight: 400;
+            color: rgba(232, 217, 196, 0.85);
+        }
     }
 
     &__subtext {
         font-size: 1.0625rem;
-        color: $color-muted;
-        line-height: 1.7;
-        max-width: 480px;
+        font-weight: 300;
+        color: rgba(254, 252, 248, 0.55);
+        line-height: 1.75;
+        max-width: 460px;
     }
 
     &__actions {
@@ -492,5 +495,17 @@
         flex-wrap: wrap;
         justify-content: center;
         margin-top: 0.5rem;
+    }
+
+    // Botón outline adaptado a fondo oscuro
+    .btn--outline {
+        color: rgba(254, 252, 248, 0.85);
+        border-color: rgba(254, 252, 248, 0.3);
+
+        &:hover {
+            border-color: rgba(254, 252, 248, 0.65);
+            background: rgba(254, 252, 248, 0.08);
+            color: #FEFCF8;
+        }
     }
 }

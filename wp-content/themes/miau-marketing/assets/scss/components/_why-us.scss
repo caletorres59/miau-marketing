@@ -1,7 +1,7 @@
 @use '../base/variables' as *;
 
 .why-us {
-    background-color: $color-bg;
+    background-color: $color-bg-alt;
     color: $color-text;
 
     &__title {
@@ -32,24 +32,30 @@
         width: 64px;
         height: 64px;
         border-radius: $radius-full;
-        border: 2px solid $color-accent;
+        border: 1.5px solid $color-accent;
+        background: rgba(184, 96, 61, 0.06);
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 1.75rem;
         flex-shrink: 0;
+        transition: background $transition-base;
+
+        &:hover { background: rgba(184, 96, 61, 0.12); }
     }
 
     &__heading {
-        font-size: 1rem;
-        font-weight: 700;
+        font-family: $font-primary;
+        font-size: 1.0625rem;
+        font-weight: 600;
         color: $color-text;
         margin-bottom: $spacing-xs;
+        letter-spacing: -0.01em;
     }
 
     &__text {
         font-size: 0.875rem;
-        color: rgba(255, 255, 255, 0.65);
-        line-height: 1.6;
+        color: $color-muted;
+        line-height: 1.7;
     }
 }

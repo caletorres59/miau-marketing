@@ -45,3 +45,14 @@ Thumbs.db
 # Node
 node_modules/
 npm-debug.log
+
+# Variables de entorno (credenciales)
+.env
+.env.*
+
+# Export estático generado (va en su propio repo)
+wp-content/themes/miau-marketing/static-export/
+
+# Configuración local de IDEs y herramientas
+.vs/
+.claude/
