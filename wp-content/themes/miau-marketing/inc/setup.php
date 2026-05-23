@@ -48,6 +48,31 @@ function mm_dequeue_unused_scripts() {
 add_action( 'wp_enqueue_scripts', 'mm_dequeue_unused_scripts', 20 );
 
 /**
+ * Desactiva Gutenberg para los page templates personalizados.
+ * ACF repeaters no funcionan bien en los meta boxes de Gutenberg;
+ * el editor clásico los muestra correctamente.
+ */
+function mm_disable_gutenberg_for_custom_templates( $use_block_editor, $post ) {
+    if ( $post->post_type !== 'page' ) {
+        return $use_block_editor;
+    }
+    $custom_templates = [
+        'templates/page-marketing.php',
+        'templates/page-desarrollo-web.php',
+        'templates/page-nosotros.php',
+        'templates/page-contacto.php',
+        'templates/page-portafolio.php',
+        'templates/template-settings.php',
+    ];
+    $template = get_post_meta( $post->ID, '_wp_page_template', true );
+    if ( in_array( $template, $custom_templates, true ) ) {
+        return false;
+    }
+    return $use_block_editor;
+}
+add_filter( 'use_block_editor_for_post', 'mm_disable_gutenberg_for_custom_templates', 10, 2 );
+
+/**
  * Helper: obtiene el ID de la página de configuración global.
  */
 function mm_get_settings_page_id() {

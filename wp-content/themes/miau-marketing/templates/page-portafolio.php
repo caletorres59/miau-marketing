@@ -26,6 +26,20 @@ if ( $tax_filter ) {
 
 $portfolio_query = new WP_Query( $args );
 $categories      = get_terms( [ 'taxonomy' => 'portfolio_category', 'hide_empty' => true ] );
+
+$port_hero_label    = get_field( 'port_hero_label' )    ?: 'Nuestro trabajo';
+$port_hero_title    = get_field( 'port_hero_title' )    ?: 'Proyectos que';
+$port_hero_title_em = get_field( 'port_hero_title_em' ) ?: 'hablan por sí solos';
+$port_hero_subtitle = get_field( 'port_hero_subtitle' ) ?: 'Cada proyecto es una historia de crecimiento. Aquí te mostramos los resultados que hemos logrado con nuestros clientes.';
+
+$fallback_images = [
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1553028826-f4804a6dba3b?w=800&auto=format&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&auto=format&fit=crop&q=80',
+];
 ?>
 
 <main id="main-content" class="site-main portfolio-page">
@@ -33,13 +47,13 @@ $categories      = get_terms( [ 'taxonomy' => 'portfolio_category', 'hide_empty'
     <!-- Hero interno -->
     <section class="page-hero">
         <div class="container">
-            <span class="label" data-animate><?php esc_html_e( 'Nuestro trabajo', 'miau-marketing' ); ?></span>
+            <span class="label" data-animate><?php echo esc_html( $port_hero_label ); ?></span>
             <h1 class="page-hero__title" data-animate data-delay="0.1">
-                <?php esc_html_e( 'Proyectos que', 'miau-marketing' ); ?><br>
-                <em><?php esc_html_e( 'hablan por sí solos', 'miau-marketing' ); ?></em>
+                <?php echo esc_html( $port_hero_title ); ?><br>
+                <em><?php echo esc_html( $port_hero_title_em ); ?></em>
             </h1>
             <p class="page-hero__subtitle" data-animate data-delay="0.2">
-                <?php esc_html_e( 'Cada proyecto es una historia de crecimiento. Aquí te mostramos los resultados que hemos logrado con nuestros clientes.', 'miau-marketing' ); ?>
+                <?php echo esc_html( $port_hero_subtitle ); ?>
             </p>
         </div>
     </section>
@@ -76,18 +90,20 @@ $categories      = get_terms( [ 'taxonomy' => 'portfolio_category', 'hide_empty'
                     $link     = $ext_url ?: get_permalink();
                     $is_ext   = (bool) $ext_url;
                 ?>
+                <?php
+                $fallback = $fallback_images[ get_the_ID() % count( $fallback_images ) ];
+                $img_src  = has_post_thumbnail()
+                    ? get_the_post_thumbnail_url( get_the_ID(), 'large' )
+                    : $fallback;
+                ?>
                 <a href="<?php echo esc_url( $link ); ?>"
                    <?php echo $is_ext ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
                    class="portfolio-card">
 
-                    <?php if ( has_post_thumbnail() ) : ?>
-                        <img class="portfolio-card__image"
-                             src="<?php echo esc_url( get_the_post_thumbnail_url( get_the_ID(), 'large' ) ); ?>"
-                             alt="<?php the_title_attribute(); ?>"
-                             loading="lazy">
-                    <?php else : ?>
-                        <div class="portfolio-card__image portfolio-card__image--placeholder"></div>
-                    <?php endif; ?>
+                    <img class="portfolio-card__image"
+                         src="<?php echo esc_url( $img_src ); ?>"
+                         alt="<?php the_title_attribute(); ?>"
+                         loading="lazy">
 
                     <div class="portfolio-card__overlay">
                         <?php if ( $category ) : ?>
