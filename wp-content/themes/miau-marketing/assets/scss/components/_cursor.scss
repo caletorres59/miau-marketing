@@ -1,5 +1,5 @@
 // ============================================
-// CUSTOM CURSOR
+// CUSTOM CURSOR — terracota cálido
 // ============================================
 
 .cursor-dot,
@@ -20,12 +20,13 @@
 .cursor-dot {
     width: 8px;
     height: 8px;
-    background: #C8FF00;
+    background: #B8603D;
     border-radius: 50%;
     will-change: transform;
+    mix-blend-mode: multiply;
 
     &.is-hovering {
-        background: #7B2FFF;
+        background: #5C2433;
         transform: translate(-50%, -50%) scale(1.5);
     }
 }
@@ -33,7 +34,7 @@
 .cursor-ring {
     width: 36px;
     height: 36px;
-    border: 1.5px solid rgba(200, 255, 0, 0.5);
+    border: 1.5px solid rgba(184, 96, 61, 0.4);
     border-radius: 50%;
     will-change: transform;
     transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
@@ -41,7 +42,7 @@
     &.is-hovering {
         width: 52px;
         height: 52px;
-        border-color: rgba(123, 47, 255, 0.7);
+        border-color: rgba(92, 36, 51, 0.6);
     }
 }
 

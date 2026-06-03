@@ -4,8 +4,8 @@
         <div class="section-header" data-animate>
             <span class="label"><?php esc_html_e( 'Qué hacemos', 'miau-marketing' ); ?></span>
             <h2 class="section-title" id="services-title">
-                <?php esc_html_e( 'Dos servicios, un solo objetivo:', 'miau-marketing' ); ?><br>
-                <em><?php esc_html_e( 'hacer crecer tu negocio', 'miau-marketing' ); ?></em>
+                <?php esc_html_e( 'Con astucia, impulsamos tu negocio', 'miau-marketing' ); ?><br>
+                <em><?php esc_html_e( 'al siguiente nivel', 'miau-marketing' ); ?></em>
             </h2>
         </div>
 

@@ -1,5 +1,5 @@
 <?php
-$headline    = get_field( 'cta_headline' ) ?: __( '¿Listo para crecer?', 'miau-marketing' );
+$headline    = get_field( 'cta_headline' ) ?: __( '¿Listo para hacer crecer tu negocio?', 'miau-marketing' );
 $subtext     = get_field( 'cta_subtext' )  ?: __( 'Conversemos sobre tu negocio. Sin compromisos, sin tecnicismos. Solo resultados.', 'miau-marketing' );
 $btn_text    = get_field( 'cta_btn' )      ?: __( 'Hablemos hoy', 'miau-marketing' );
 $btn_url     = get_field( 'cta_btn_url' )  ?: get_permalink( get_page_by_path( 'contacto' ) );

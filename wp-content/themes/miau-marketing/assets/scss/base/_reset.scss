@@ -12,6 +12,7 @@ html {
     font-size: $font-size-base;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
 }
 
 body {
@@ -20,6 +21,13 @@ body {
     background-color: $color-bg;
     line-height: $line-height-base;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+
+    &.menu-open {
+        overflow: hidden;
+        touch-action: none;
+    }
 }
 
 img,
@@ -60,7 +68,7 @@ select {
     z-index: 9999;
     padding: 0.5rem 1rem;
     background: $color-accent;
-    color: $color-bg;
+    color: $color-surface;
     font-weight: 600;
     border-radius: 0 0 4px 4px;
 

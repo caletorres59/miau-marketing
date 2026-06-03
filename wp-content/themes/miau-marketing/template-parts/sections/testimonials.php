@@ -20,7 +20,7 @@ if ( empty( $testimonials ) ) return;
                 <div class="swiper-slide testimonial-card">
                     <div class="testimonial-card__stars" aria-label="<?php echo esc_attr( $rating ); ?> estrellas">
                         <?php for ( $i = 1; $i <= 5; $i++ ) : ?>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="<?php echo $i <= $rating ? '#C8FF00' : 'none'; ?>" stroke="#C8FF00" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="<?php echo $i <= $rating ? '#B8603D' : 'none'; ?>" stroke="#B8603D" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                         <?php endfor; ?>
                     </div>
 

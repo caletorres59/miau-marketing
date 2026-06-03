@@ -6,28 +6,37 @@
     align-items: center;
     justify-content: center;
     gap: $spacing-sm;
-    padding: 0.75rem 1.5rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    padding: 0.875rem 2rem;
+    font-family: $font-primary;
+    font-size: 0.875rem;
+    font-weight: 500;
     line-height: 1;
-    border-radius: $radius-md;
-    border: 2px solid transparent;
+    border-radius: 6px;
+    border: 1.5px solid transparent;
+    letter-spacing: 0.02em;
     cursor: pointer;
-    transition: background-color $transition-base, color $transition-base, border-color $transition-base;
+    transition: background-color $transition-base, color $transition-base,
+                border-color $transition-base, transform $transition-base,
+                box-shadow $transition-base;
     text-decoration: none;
     white-space: nowrap;
+    letter-spacing: 0.01em;
 
+    // Primario — terracota
     &--primary {
         background-color: $color-accent;
-        color: #fff;
+        color: $color-surface;
         border-color: $color-accent;
 
         &:hover {
-            background-color: color.adjust($color-accent, $lightness: -8%);
-            border-color: color.adjust($color-accent, $lightness: -8%);
+            background-color: $color-wine;
+            border-color: $color-wine;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(184, 96, 61, 0.25);
         }
     }
 
+    // Secundario — outline ink
     &--secondary {
         background-color: transparent;
         color: $color-text;
@@ -35,40 +44,56 @@
 
         &:hover {
             background-color: $color-text;
-            color: #fff;
+            color: $color-surface;
+            transform: translateY(-2px);
         }
     }
 
+    // Secundario sobre fondo oscuro
     &--secondary-light {
         background-color: transparent;
-        color: #fff;
-        border-color: #fff;
+        color: $color-text-light;
+        border-color: rgba(254, 252, 248, 0.5);
 
         &:hover {
-            background-color: #fff;
+            background-color: $color-text-light;
+            border-color: $color-text-light;
             color: $color-text;
         }
     }
 
-    &--dark {
-        background-color: $color-bg;
-        color: #fff;
-        border-color: $color-bg;
+    // Suave — arena
+    &--soft {
+        background-color: $color-bg-alt;
+        color: $color-text;
+        border-color: $color-border;
 
         &:hover {
-            background-color: color.adjust($color-bg, $lightness: 15%);
-            border-color: color.adjust($color-bg, $lightness: 15%);
+            background-color: color.adjust(#E8D9C4, $lightness: -4%);
+            transform: translateY(-1px);
+        }
+    }
+
+    // Oscuro — ink
+    &--dark {
+        background-color: $color-bg-dark;
+        color: $color-text-light;
+        border-color: $color-bg-dark;
+
+        &:hover {
+            background-color: color.adjust(#1C1510, $lightness: 8%);
+            transform: translateY(-2px);
         }
     }
 
     &--lg {
-        padding: 1rem 2rem;
+        padding: 1.0625rem 2.5rem;
         font-size: 1rem;
     }
 
     &--sm {
-        padding: 0.5rem 1rem;
-        font-size: 0.875rem;
+        padding: 0.5625rem 1.125rem;
+        font-size: 0.8125rem;
     }
 
     &--full {

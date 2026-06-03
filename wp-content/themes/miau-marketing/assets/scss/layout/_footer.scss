@@ -1,8 +1,8 @@
 @use '../base/variables' as *;
 
 .site-footer {
-    background-color: $color-bg;
-    color: rgba(255, 255, 255, 0.85);
+    background-color: $color-bg-dark;
+    color: rgba(254, 252, 248, 0.85);
 
     &__inner {
         max-width: $container-max;
@@ -31,21 +31,25 @@
     }
 
     &__logo {
+        font-family: $font-display;
         font-weight: 700;
-        font-size: 1.25rem;
-        color: #fff;
+        font-size: 1.375rem;
+        color: $color-text-light;
+        letter-spacing: -0.02em;
 
         img {
             height: 36px;
             width: auto;
             filter: brightness(0) invert(1);
         }
+
+        strong { color: $color-accent; }
     }
 
     &__tagline {
         font-size: 0.875rem;
-        color: rgba(255, 255, 255, 0.5);
-        line-height: 1.5;
+        color: rgba(254, 252, 248, 0.45);
+        line-height: 1.6;
     }
 
     &__nav {
@@ -64,11 +68,11 @@
 
         li a {
             font-size: 0.9375rem;
-            color: rgba(255, 255, 255, 0.65);
+            color: rgba(254, 252, 248, 0.55);
             transition: color $transition-base;
 
             &:hover {
-                color: #fff;
+                color: $color-text-light;
             }
         }
     }
@@ -84,7 +88,7 @@
             align-items: center;
             gap: $spacing-sm;
             font-size: 0.875rem;
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(254, 252, 248, 0.5);
 
             svg {
                 flex-shrink: 0;
@@ -92,12 +96,10 @@
             }
 
             a {
-                color: rgba(255, 255, 255, 0.6);
+                color: rgba(254, 252, 248, 0.5);
                 transition: color $transition-base;
 
-                &:hover {
-                    color: #fff;
-                }
+                &:hover { color: $color-text-light; }
             }
         }
     }
@@ -107,11 +109,11 @@
     }
 
     &__social-title {
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: rgba(254, 252, 248, 0.4);
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
         margin-bottom: $spacing-md;
     }
 
@@ -128,34 +130,27 @@
         align-items: center;
         justify-content: center;
         transition: transform $transition-base, background-color $transition-base;
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        background-color: rgba(254, 252, 248, 0.08);
+        border: 1px solid rgba(254, 252, 248, 0.1);
+        color: rgba(254, 252, 248, 0.7);
 
         &:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
-        &--whatsapp:hover {
-            background-color: #25d366;
-        }
-
-        &--instagram:hover {
-            background-color: #e1306c;
-        }
-
-        &--linkedin:hover {
-            background-color: #0077b5;
-        }
+        &--whatsapp:hover { background-color: #25d366; border-color: #25d366; color: #fff; }
+        &--instagram:hover { background-color: #e1306c; border-color: #e1306c; color: #fff; }
+        &--linkedin:hover  { background-color: #0077b5; border-color: #0077b5; color: #fff; }
     }
 
     &__bottom {
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 1px solid rgba(254, 252, 248, 0.08);
         padding: $spacing-lg 0;
     }
 
     &__copy {
         font-size: 0.875rem;
-        color: rgba(255, 255, 255, 0.4);
+        color: rgba(254, 252, 248, 0.3);
         text-align: center;
     }
 }
@@ -174,11 +169,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 
     &:hover {
         transform: scale(1.1);
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 8px 30px rgba(37, 211, 102, 0.45);
     }
 }

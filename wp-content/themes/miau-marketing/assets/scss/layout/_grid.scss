@@ -6,32 +6,78 @@
     padding: 0 $container-px;
 }
 
+// Contenedor más estrecho para texto largo
+.container--narrow {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 $container-px;
+}
+
+// Sección estándar — espaciado dramático
 .section {
-    padding: $spacing-5xl 0;
+    padding: 7rem 0;
 
     @media (max-width: #{$bp-md}) {
-        padding: $spacing-3xl 0;
+        padding: 4.5rem 0;
     }
 }
 
+// Sección grande — para momentos de pausa visual
+.section--xl {
+    padding: 9rem 0;
+
+    @media (max-width: #{$bp-md}) {
+        padding: 5rem 0;
+    }
+}
+
+// Sección pequeña
 .section-sm {
     padding: $spacing-2xl 0;
 }
 
+// Sección con fondo arena alternante
+.section--alt {
+    background-color: $color-bg-alt;
+}
+
+// Sección con fondo oscuro (contraste dramático)
+.section--dark {
+    background-color: $color-bg-dark;
+    color: $color-text-light;
+}
+
+// Encabezado de sección
 .section-header {
     max-width: 640px;
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
 
-    .label { margin-bottom: 0.75rem; display: block; }
+    .label {
+        margin-bottom: 1rem;
+        display: inline-flex;
+    }
 
-    .section-title { margin-top: 0.5rem; }
+    .section-title {
+        margin-top: 0.5rem;
+    }
 
+    p {
+        margin-top: 1.25rem;
+        font-size: 1.0625rem;
+        font-weight: 300;
+        line-height: 1.75;
+        color: $color-muted;
+        max-width: 520px;
+    }
+
+    // Variante: encabezado en fila con link a la derecha
     &--row {
         max-width: 100%;
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
         gap: 1.5rem;
+        margin-bottom: 3rem;
 
         @media (max-width: #{$bp-md}) {
             flex-direction: column;

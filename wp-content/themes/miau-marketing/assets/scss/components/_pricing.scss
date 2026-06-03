@@ -12,20 +12,22 @@
     }
 
     &__card {
-        background: #111111;
-        border: 1px solid #1e1e1e;
+        background: #FEFCF8;
+        border: 1px solid #E2D3BC;
         border-radius: 24px;
         padding: 2.5rem 2rem;
         position: relative;
-        transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    box-shadow 0.4s ease;
 
         &:hover {
-            transform: translateY(-4px);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px rgba(28, 21, 16, 0.08);
         }
 
         &--featured {
-            border-color: #C8FF00;
-            background: #0f1a00;
+            border-color: #B8603D;
+            background: #FDF5EE;
 
             &::before {
                 content: 'Más popular';
@@ -33,68 +35,70 @@
                 top: -1px;
                 left: 50%;
                 transform: translateX(-50%);
-                background: #C8FF00;
-                color: #080808;
+                background: #B8603D;
+                color: #FEFCF8;
                 font-size: 0.75rem;
-                font-weight: 700;
+                font-weight: 500;
                 text-transform: uppercase;
                 letter-spacing: 0.08em;
                 padding: 0.3rem 1rem;
                 border-radius: 0 0 8px 8px;
+                white-space: nowrap;
             }
         }
     }
 
     &__name {
-        font-size: 0.875rem;
-        font-weight: 600;
+        font-size: 0.8125rem;
+        font-weight: 500;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #888;
+        letter-spacing: 0.12em;
+        color: #5C4F42;
         margin-bottom: 1rem;
     }
 
     &__price {
-        font-family: 'Syne', sans-serif;
+        font-family: 'Playfair Display', Georgia, serif;
         font-size: clamp(2.5rem, 4vw, 3.5rem);
         font-weight: 700;
-        color: #F5F5F5;
+        color: #1C1510;
         line-height: 1;
         letter-spacing: -0.03em;
 
         span {
+            font-family: 'DM Sans', system-ui, sans-serif;
             font-size: 1rem;
             font-weight: 400;
-            color: #888;
+            color: #5C4F42;
         }
     }
 
     &__desc {
-        font-size: 0.9rem;
-        color: #888;
+        font-size: 0.9375rem;
+        color: #5C4F42;
         margin: 1rem 0 1.5rem;
-        line-height: 1.5;
+        line-height: 1.6;
     }
 
     &__features {
         list-style: none;
         padding: 0;
         margin: 0 0 2rem;
-        border-top: 1px solid #1e1e1e;
+        border-top: 1px solid #E2D3BC;
         padding-top: 1.5rem;
 
         li {
-            font-size: 0.9rem;
-            color: #F5F5F5;
+            font-size: 0.9375rem;
+            color: #1C1510;
             padding: 0.5rem 0;
             display: flex;
             align-items: flex-start;
             gap: 0.625rem;
-            border-bottom: 1px solid #1e1e1e;
+            border-bottom: 1px solid #E2D3BC;
 
             &::before {
                 content: '→';
-                color: #C8FF00;
+                color: #B8603D;
                 flex-shrink: 0;
                 margin-top: 1px;
             }
