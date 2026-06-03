@@ -49,7 +49,7 @@ function miau_portfolio_icon( string $slug ): string {
         <div class="section-header section-header--row" data-animate>
             <div>
                 <span class="label"><?php esc_html_e( 'Portafolio', 'miau-marketing' ); ?></span>
-                <h2 class="section-title" id="portfolio-title"><?php esc_html_e( 'Trabajo que habla por sí solo', 'miau-marketing' ); ?></h2>
+                <h2 class="section-title" id="portfolio-title"><?php esc_html_e( 'Hechos que ronronean éxito', 'miau-marketing' ); ?></h2>
             </div>
             <a href="<?php echo esc_url( get_post_type_archive_link( 'portfolio' ) ); ?>" class="btn btn--outline">
                 <?php esc_html_e( 'Ver todos', 'miau-marketing' ); ?>

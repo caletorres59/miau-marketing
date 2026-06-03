@@ -1,7 +1,7 @@
 <?php
 $tagline    = get_field( 'hero_tagline' )      ?: __( 'Agencia de marketing digital', 'miau-marketing' );
-$headline   = get_field( 'hero_headline' )     ?: __( 'Hacemos crecer tu negocio, en serio.', 'miau-marketing' );
-$subtext    = get_field( 'hero_subtext' )      ?: __( 'Planes mensuales de marketing y desarrollo web para empresas que quieren resultados reales, no promesas vacías.', 'miau-marketing' );
+$headline   = get_field( 'hero_headline' )     ?: __( 'Hacemos crecer tu negocio, con amor.', 'miau-marketing' );
+$subtext    = get_field( 'hero_subtext' )      ?: __( 'Somos felinos de las ideas, cazadores de oportunidades y cuidadores de marcas con alma.', 'miau-marketing' );
 $cta_text   = get_field( 'hero_cta_primary' )  ?: __( 'Conoce nuestros planes', 'miau-marketing' );
 $cta_url    = get_field( 'hero_cta_url' )      ?: '#servicios';
 $cta2_text  = get_field( 'hero_cta_secondary' ) ?: __( 'Ver portafolio', 'miau-marketing' );

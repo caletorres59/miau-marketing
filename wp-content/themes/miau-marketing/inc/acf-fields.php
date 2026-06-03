@@ -35,7 +35,7 @@ acf_add_local_field_group( [
     'title'  => 'Hero — Inicio',
     'fields' => [
         [ 'key' => 'field_hero_tagline',      'label' => 'Tagline (texto pequeño arriba)', 'name' => 'hero_tagline',      'type' => 'text', 'default_value' => 'Agencia de marketing digital' ],
-        [ 'key' => 'field_hero_headline',     'label' => 'Headline principal',             'name' => 'hero_headline',     'type' => 'text', 'default_value' => 'Hacemos crecer tu negocio, en serio.' ],
+        [ 'key' => 'field_hero_headline',     'label' => 'Headline principal',             'name' => 'hero_headline',     'type' => 'text', 'default_value' => 'Hacemos crecer tu negocio, con amor.' ],
         [ 'key' => 'field_hero_subtext',      'label' => 'Subtexto',                       'name' => 'hero_subtext',      'type' => 'textarea', 'rows' => 2 ],
         [ 'key' => 'field_hero_cta_primary',  'label' => 'CTA primario (texto)',           'name' => 'hero_cta_primary',  'type' => 'text', 'default_value' => 'Conoce nuestros planes' ],
         [ 'key' => 'field_hero_cta_url',      'label' => 'CTA primario (URL)',             'name' => 'hero_cta_url',      'type' => 'url' ],

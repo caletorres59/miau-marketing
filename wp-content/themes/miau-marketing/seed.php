@@ -83,8 +83,8 @@ seed_log( '' );
 seed_log( 'Hero...' );
 
 seed_acf( $id_inicio, 'hero_tagline',       'field_hero_tagline',      'Agencia de marketing digital' );
-seed_acf( $id_inicio, 'hero_headline',      'field_hero_headline',     'Hacemos crecer tu negocio, en serio.' );
-seed_acf( $id_inicio, 'hero_subtext',       'field_hero_subtext',      'Estrategia, creatividad y datos al servicio de tu marca. Convertimos tu presencia digital en resultados reales.' );
+seed_acf( $id_inicio, 'hero_headline',      'field_hero_headline',     'Hacemos crecer tu negocio, con amor.' );
+seed_acf( $id_inicio, 'hero_subtext',       'field_hero_subtext',      'Somos felinos de las ideas, cazadores de oportunidades y cuidadores de marcas con alma.' );
 seed_acf( $id_inicio, 'hero_cta_primary',   'field_hero_cta_primary',  'Conoce nuestros planes' );
 seed_acf( $id_inicio, 'hero_cta_url',       'field_hero_cta_url',      home_url('/marketing-digital') );
 seed_acf( $id_inicio, 'hero_cta_secondary', 'field_hero_cta_secondary','Ver portafolio' );
@@ -113,7 +113,7 @@ seed_log( '  4 estadisticas de impacto' );
 seed_log( '' );
 seed_log( 'CTA Final...' );
 
-seed_acf( $id_inicio, 'cta_headline', 'field_cta_headline', '¿Listo para crecer?' );
+seed_acf( $id_inicio, 'cta_headline', 'field_cta_headline', '¿Listo para hacer crecer tu negocio?' );
 seed_acf( $id_inicio, 'cta_subtext',  'field_cta_subtext',  'Cuentanos tu proyecto y en menos de 24 horas te respondemos con una propuesta personalizada.' );
 seed_acf( $id_inicio, 'cta_btn',      'field_cta_btn',      'Hablemos hoy' );
 seed_acf( $id_inicio, 'cta_btn_url',  'field_cta_btn_url',  home_url('/contacto') );

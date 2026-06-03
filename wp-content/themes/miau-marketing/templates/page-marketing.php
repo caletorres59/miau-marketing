@@ -22,21 +22,21 @@ $features_icons = [
     '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
 ];
 $features = ! empty( $acf_features ) ? $acf_features : [
-    [ 'title' => 'SEO y posicionamiento',  'desc' => 'Optimizamos tu sitio para que aparezca primero en Google cuando busquen lo que vendes.' ],
-    [ 'title' => 'Redes sociales',         'desc' => 'Creamos y gestionamos tu contenido en Instagram, Facebook, TikTok y más.' ],
-    [ 'title' => 'Publicidad paga',        'desc' => 'Campañas en Google Ads y Meta Ads con seguimiento y optimización constante.' ],
-    [ 'title' => 'Email marketing',        'desc' => 'Campañas de correo que retienen clientes y generan ventas recurrentes.' ],
-    [ 'title' => 'Creación de contenido',  'desc' => 'Fotos, videos, copy y diseño gráfico alineados con tu marca.' ],
-    [ 'title' => 'Reportes mensuales',     'desc' => 'Resultados claros cada mes: alcance, leads, conversiones y retorno de inversión.' ],
+    [ 'title' => 'SEO y posicionamiento',  'desc' => 'Optimizamos tu sitio para que aparezca primero en Google cuando busquen lo que vendes. Porque no basta con estar presentes: se trata de marcar tu territorio en la jungla de internet.' ],
+    [ 'title' => 'Redes sociales',         'desc' => 'Creamos, gestionamos y seguimos el rastro de lo que tu cliente desea en Instagram, Facebook, TikTok y demás territorios digitales.' ],
+    [ 'title' => 'Publicidad paga',        'desc' => 'Con nuestras campañas de pauta, tu marca se lanza directamente al campo visual de tu audiencia. En el mundo digital las oportunidades pasan en un parpadeo.' ],
+    [ 'title' => 'Email marketing',        'desc' => 'Colocamos tu marca bajo el foco de las miradas más relevantes y las posibles ventas a través del e-mail marketing.' ],
+    [ 'title' => 'Creación de contenido',  'desc' => 'La belleza está en los detalles. Pulimos cada palabra y cada imagen con la minuciosidad de un gato acicalándose frente al sol. Creamos contenido brillante y único.' ],
+    [ 'title' => 'Reportes mensuales',     'desc' => 'Cada mes, dilatamos nuestras pupilas para analizar cada rastro, cada clic y cada movimiento. No entregamos simples gráficos: te entregamos una mirada clara sobre la salud de tu marca para seguir trazando la ruta al próximo nivel.' ],
 ];
 
 // Proceso
 $acf_steps = get_field( 'mkt_steps' );
 $steps = ! empty( $acf_steps ) ? $acf_steps : [
-    [ 'title' => 'Diagnóstico',  'desc' => 'Analizamos tu negocio, competencia y mercado para entender el punto de partida.' ],
-    [ 'title' => 'Estrategia',   'desc' => 'Diseñamos un plan de marketing con objetivos claros y métricas definidas.' ],
-    [ 'title' => 'Ejecución',    'desc' => 'Implementamos las acciones acordadas con calidad y consistencia mensual.' ],
-    [ 'title' => 'Optimización', 'desc' => 'Medimos resultados, ajustamos lo que no funciona y escalamos lo que sí.' ],
+    [ 'title' => 'Diagnóstico',  'desc' => 'En el caos de la información nosotros vemos con nitidez. La intuición nos dice a dónde vamos en el análisis de tu negocio.' ],
+    [ 'title' => 'Estrategia',   'desc' => 'Encontrar tu propia voz o maullido es el primer paso para dominar el mercado. Ayudamos a tu marca a encontrar ese tono único, esa vibración especial.' ],
+    [ 'title' => 'Ejecución',    'desc' => 'Nos aseguramos de que no seas un rastro más en la sombra. No desperdiciamos energía: conocemos el momento exacto donde tu cliente se mueve.' ],
+    [ 'title' => 'Optimización', 'desc' => 'Nosotros optimizamos tu presencia para que dejes de perseguir al algoritmo y empieces a ser quien lo domina.' ],
 ];
 
 // FAQ
